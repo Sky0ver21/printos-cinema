@@ -1,0 +1,75 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="Transforme sua peça STL ou 3MF em um vídeo vertical de venda, direto no navegador. Nada sai do seu aparelho."><meta name="referrer" content="no-referrer"><script src="v-a1f261fe99/api/banco.js"></script><script src="v-a1f261fe99/planos.js"></script><script src="v-a1f261fe99/fila.js"></script><script src="v-a1f261fe99/receber.js"></script><title>PrintOS Cinema: sua peça 3D vira vídeo</title><meta name="theme-color" content="#0B0B0C"><link rel="icon" href="icone/192.png"><link rel="apple-touch-icon" href="icone/180.png"><link rel="manifest" href="app.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="PrintOS Cinema"><link rel="stylesheet" href="v-a1f261fe99/nav.css"><script src="v-a1f261fe99/nav.js"></script><link rel="stylesheet" href="v-a1f261fe99/estilo.css"><script src="v-a1f261fe99/aparencia.js"></script></head>
+<body data-estado="vazio">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-toca" viewBox="0 0 24 24"><path d="M7 4.500 19.500 12 7 19.500Z" fill="currentColor"/></symbol><symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="i-ini" viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M19 5.500v13L9 12Z" fill="currentColor"/></symbol><symbol id="i-fim" viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M5 5.500v13L15 12Z" fill="currentColor"/></symbol>
+<symbol id="i-volta" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5.500 5.500 0 0 1 0 11h-3"/></symbol><symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+<symbol id="i-frente" viewBox="0 0 24 24"><path d="M4 12a8 4 0 1 0 5-3.700M12 5 8.500 8.500 12 12"/></symbol><symbol id="i-texto" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol><symbol id="i-cor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-esq" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol><symbol id="i-dir" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol><symbol id="i-pecas" viewBox="0 0 24 24"><path d="M4 9h5V7.500a2.500 2.500 0 0 1 5 0V9h5v11H4Z"/></symbol>
+<symbol id="i-som" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500Z" fill="currentColor"/><path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500Z" fill="currentColor"/><path d="m16 9.500 5 5M21 9.500l-5 5"/></symbol></defs></svg>
+<header><div class="marca"><svg viewBox="-2 0 68 40" aria-hidden="true"><polygon points="17,2 53,2 60.1,12.67 9.9,12.67" fill="#3FB8A8"/><polygon points="2.56,14.67 55.44,14.67 55.44,25.33 2.56,25.33" fill="#C47F3A"/><polygon points="9.9,27.33 60.1,27.33 53,38 17,38" fill="#94592A"/></svg><b>PrintOS</b><i>Cinema</i></div><div id="nav"></div>
+<div class="acao"><p id="saude" role="status"></p><p id="estima"></p><button type="button" class="bt" id="seguir">Próximo</button><button class="hex" id="gravar" type="submit" form="ficha"><span class="rec"></span><span id="gravarTxt">Criar vídeo</span></button></div></header>
+<main>
+<section class="midia" aria-label="Mídia">
+  <div class="cab"><h2>Peças</h2><button type="button" class="bt" id="abrir"><svg><use href="#i-mais"/></svg>Adicionar peça</button></div>
+  <input type="file" id="arquivo" multiple hidden>
+  <ul id="pecas"></ul>
+  <div class="duo" id="juntar" role="radiogroup" aria-label="Como filmar as peças" hidden><button type="button" role="radio" data-v="1"><span class="v">Todas em um vídeo</span><span class="f">Todas na mesma foto</span></button><button type="button" role="radio" data-v="0"><span class="v">Um vídeo por peça</span><span class="f">Só a peça escolhida</span></button></div><p class="dica" id="juntarDica" hidden></p>
+  <div id="kit" hidden><p class="dica" id="kitTxt"></p><button type="button" class="bt" id="kitSim">Filmar peça por peça</button></div>
+  <div class="duo" id="impr" role="radiogroup" aria-label="Como a impressão aparece" hidden><button type="button" role="radio" data-v="uma">Imprime uma por vez</button><button type="button" role="radio" data-v="juntas">Imprime tudo junto</button></div>
+  <div id="secMod"><div class="cab"><h2>Cenas do vídeo</h2></div><p class="dica" id="dicaMod">Toque nas cenas que você quer no vídeo.</p>
+  <div id="modelos"></div><p class="dica" id="dicaMont" hidden></p>
+  <div class="duo" id="separar" role="radiogroup" aria-label="Quantos vídeos" hidden><button type="button" role="radio" data-v="0">Um vídeo só, com todas</button><button type="button" role="radio" data-v="1">Um vídeo para cada</button></div></div>
+</section>
+<section class="centro"><div class="sala"><div class="moldura" id="moldura"><div class="palco" id="palco" data-tema="noite" data-txt="tudo">
+  <div class="fundo"></div><canvas id="gl" aria-label="Prévia da peça. Arraste para virar."></canvas>
+  <div class="letreiro" id="letreiro"><p id="tNome"></p><p id="tFrase"></p><div><p id="tPreco"></p><p id="tContato"></p></div></div>
+  <canvas id="quadros" width="540" height="960" aria-label="Quadros da gravação"></canvas>
+  <video id="video" playsinline></video>
+  <img id="fotoImg" alt="Foto da peça"><div id="clarao"></div><div id="fBarra" hidden><i></i></div>
+  <span class="selo" id="selo">Prévia</span>
+  <button type="button" class="convite" id="convite"><svg viewBox="0 0 120 120" aria-hidden="true"><g><path class="c1" d="M60 62 100 80 60 98 20 80Z"/><path class="c2" d="M60 44 100 62 60 80 20 62Z"/><path class="c3" d="M60 26 100 44 60 62 20 44Z"/></g></svg><strong>Solte sua peça aqui</strong><span>Abra um STL, 3MF, G-code ou ZIP e crie um vídeo ou uma foto.</span></button>
+  <div class="claquete" id="claquete" aria-hidden="true"><div class="braco"></div><div class="lousa"><i></i><b id="clNome"></b><span>PrintOS Cinema</span></div></div>
+</div></div></div>
+<div class="transporte" role="group" aria-label="Reprodução"><time id="tAgora">0:00,0</time><button type="button" id="bIni" aria-label="Ir para o início"><svg><use href="#i-ini"/></svg></button><button type="button" id="bToca" aria-label="Tocar"><svg><use href="#i-toca"/></svg></button><button type="button" id="bFim" aria-label="Ir para o fim"><svg><use href="#i-fim"/></svg></button><time id="tTotal">0:11,0</time><span class="volume"><button type="button" id="bMudo"></button><input type="range" id="vol" min="0" max="1" step="0.05" aria-label="Volume"></span></div></section>
+<aside>
+<form id="ficha" autocomplete="off" novalidate>
+  <div class="abas" role="tablist" aria-label="Propriedades"><i id="abaInd"></i><button type="button" role="tab" data-aba="frente"><svg><use href="#i-frente"/></svg>Frente</button><button type="button" role="tab" data-aba="textos"><svg><use href="#i-texto"/></svg>Textos</button><button type="button" role="tab" data-aba="cores"><svg><use href="#i-cor"/></svg>Visual</button></div>
+  <fieldset id="campos">
+  <div class="aba" id="aba-frente"><h2 id="frTit">Esta é a frente?</h2><p class="dica" id="frDica"></p>
+    <div class="dial"><button type="button" class="seta" id="frEsq" aria-label="Virar 15 graus para a esquerda"><svg><use href="#i-esq"/></svg></button>
+    <svg viewBox="-60 -60 120 120" id="anel" role="slider" tabindex="0" aria-label="Lado da frente, em graus" aria-valuemin="-180" aria-valuemax="180"><circle r="46" class="tr"/><g class="ti"></g><g id="anelG"><path d="M0 0V38" class="ag"/><circle cy="46" r="11" class="pg"/><path d="m-4 44 4 5 4-5" class="pt"/></g><circle r="19" class="ce"/><text id="anelT" y="5"></text></svg>
+    <button type="button" class="seta" id="frDir" aria-label="Virar 15 graus para a direita"><svg><use href="#i-dir"/></svg></button></div>
+    <div class="cands" id="cands" role="group" aria-label="Escolher outro lado"></div>
+    <button type="button" class="bt cheio" id="frSim">Sim, é a frente</button></div>
+  <div class="aba" id="aba-textos"><label>Nome da peça<input id="nome" maxlength="24" placeholder="Cavaleiro de xadrez"></label>
+  <label>Frase<input id="frase" maxlength="40" placeholder="Impresso em 3D, do seu jeito"></label>
+  <label>Preço<input id="preco" maxlength="14" placeholder="R$ 49,90"></label><label>Contato<input id="contato" maxlength="32" placeholder="@seuperfil"></label></div>
+  <div class="aba" id="aba-cores"><div class="rolos" role="group" aria-label="Cores da peça e das variações" id="rolos"></div>
+  <div id="cop" hidden><h2>Peças no vídeo</h2><div class="fichas" role="radiogroup" aria-label="Quantas peças aparecem" id="copN"></div><p class="dica" id="copPeso" hidden></p><button type="button" class="chave" role="switch" id="copCor" aria-checked="true" hidden><i></i>Uma cor em cada<small>Usa as cores de cima</small></button></div>
+  <button type="button" class="chave" role="switch" id="corArq" aria-checked="true" hidden><i></i>Cores do arquivo<span class="pts" aria-hidden="true"></span></button>
+  <button type="button" class="chave" role="switch" id="mov" aria-checked="false"><i></i>Movimento<small id="movDica">A peça se mexe como um boneco</small></button>
+  <details id="raio" hidden><summary><span>Raio-x da peça</span><small id="raioTxt"></small></summary><canvas id="raioCv" aria-label="Corte da peça por dentro"></canvas><input type="range" id="raioZ" min="0" max="23" step="1" aria-label="Altura do corte"><p class="dica" id="raioLeg"></p></details>
+  <div id="movOp" hidden><div class="fichas" role="radiogroup" aria-label="Tipo de movimento" id="movT"></div><p class="dica" id="vidaTxt" hidden><b></b><small></small></p><div class="fichas" role="radiogroup" aria-label="Que bicho é?" id="movB" hidden></div><p class="dica" id="clickTxt" hidden><b></b><small></small></p><div class="fichas" role="radiogroup" aria-label="Qual peça afunda?" id="movC" hidden></div><div class="fichas" role="radiogroup" aria-label="Força do movimento" id="movF"></div></div>
+  <h2>Cenário</h2><div class="temas" role="radiogroup" aria-label="Cenário" id="temas"></div>
+    <dl id="medidas"><dt>Largura</dt><dd id="mx"></dd><dt>Profundidade</dt><dd id="my"></dd><dt>Altura</dt><dd id="mz"></dd></dl></div>
+  <div id="gaveta" hidden><button type="button" class="bt" id="gavVolta"><svg><use href="#i-esq"/></svg><span id="gavTit"></span></button><p class="dica" id="gavDica"></p><div id="paleta"></div><button type="button" class="bt" id="gavTira" hidden><svg><use href="#i-lixo"/></svg>Tirar esta cor</button></div>
+  </fieldset>
+</form>
+<div class="painel" id="pGrava"><h2><span class="rec"></span><span id="gEstado" role="status"></span></h2><p id="gNome" class="grande"></p><div class="conta"><span id="gN"></span><small id="gT"></small></div><p id="gSeg"></p><p id="gMsg"></p><button type="button" class="bt" id="cancelar"><svg><use href="#i-x"/></svg>Cancelar vídeo</button></div>
+<div class="painel" id="pPronto"><h2>Vídeo pronto</h2><p id="fNome" class="grande"></p><p id="fSeg"></p><a class="hex" id="baixar" download>Baixar vídeo</a><button type="button" class="bt cheio" id="outro"><svg><use href="#i-volta"/></svg>Voltar a editar</button><a class="bt cheio" href="/printos-cinema/biblioteca.html">Ver na Biblioteca</a></div>
+<div id="filaBox" hidden><h2>Fila</h2><ul id="fila"></ul></div>
+</aside>
+</main>
+<section class="tempo" id="tempo" aria-label="Linha do tempo">
+  <div class="ferr"><div class="saida" role="radiogroup" aria-label="O que fazer"><button type="button" role="radio" data-saida="video">Vídeo</button><button type="button" role="radio" data-saida="foto">Foto</button></div><p id="fDica" class="so-foto">Arraste a peça para escolher o ângulo.</p><p id="fEst" class="so-foto" role="status"></p><button type="button" class="bt" id="desfaz" disabled><svg><use href="#i-volta"/></svg>Desfazer</button><button type="button" class="bt" id="apagaCena" disabled><svg><use href="#i-lixo"/></svg>Apagar cena</button>
+  <div class="dur" role="group" aria-label="Duração do vídeo"><span>Duração</span><input type="range" id="durR" min="6" max="60" step="0.5" aria-label="Duração em segundos"><output id="durT"></output><div class="atalhos" id="atalhos"></div></div>
+  <div class="so-foto acoes"><button type="button" class="bt" id="fCancela" hidden>Cancelar</button><button type="button" class="bt" id="fAjusta" hidden><svg><use href="#i-volta"/></svg>Voltar a ajustar</button><span id="fPronta" hidden><a class="bt" id="fBaixar" download>Baixar foto</a><a class="bt" href="/printos-cinema/biblioteca.html#fotos">Ver na Biblioteca</a></span></div></div>
+  <div class="rol" id="rol"><div class="rot"><span></span><span>Cenas</span><span>Textos</span><span>Música</span></div>
+  <div class="pista" id="pista"><div class="regua" id="regua"></div><div class="fx cenas" id="cenas"></div><div class="fx textos" id="textos"></div><canvas class="fx" id="onda" aria-label="Música do vídeo"></canvas><div class="agulha" id="agulha" role="slider" tabindex="0" aria-label="Agulha, em segundos" aria-valuemin="0"><i></i></div></div></div>
+  <div class="so-foto" id="fotoBar"><div><h3>Ângulo</h3><div class="ops" id="fAng" role="group" aria-label="Ângulos prontos"></div></div><div><h3>Distância</h3><input type="range" id="fZoom" min="0.6" max="2" step="0.02" aria-label="Aproximar ou afastar"></div><div><h3>Formato</h3><div class="ops" id="fForm" role="group" aria-label="Formato da foto"></div></div><div><h3>Textos</h3><button type="button" id="fTxt" class="chave" role="switch"><i></i>Nome e preço</button></div><button type="button" class="bt" id="fVer">Ver como fica</button></div>
+</section>
+<nav id="passos" aria-label="Etapas do vídeo"><button type="button" data-p="peca">Peça</button><button type="button" data-p="frente">Frente</button><button type="button" data-p="cenas">Cenas</button><button type="button" data-p="textos">Textos</button><button type="button" data-p="cores">Visual</button><button type="button" data-p="final">Final</button></nav><button type="button" class="bt" id="modoTela"></button>
+<div id="avisos"><p id="aviso" role="alert"></p><p id="recado" role="status"></p></div>
+<script type="module" src="v-a1f261fe99/app.js"></script></body></html>

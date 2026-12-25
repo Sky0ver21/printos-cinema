@@ -1,0 +1,70 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="Transforme sua peça STL ou 3MF em um vídeo vertical de venda, direto no navegador. Nada sai do seu aparelho."><meta name="referrer" content="no-referrer"><script src="v-a1f261fe99/api/banco.js"></script><script src="v-a1f261fe99/planos.js"></script><script src="v-a1f261fe99/fila.js"></script><script src="v-a1f261fe99/receber.js"></script><title>Biblioteca · PrintOS Cinema</title><meta name="theme-color" content="#0B0B0C"><link rel="icon" href="icone/192.png"><link rel="apple-touch-icon" href="icone/180.png"><link rel="manifest" href="app.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="PrintOS Cinema"><link rel="stylesheet" href="v-a1f261fe99/nav.css"><script src="v-a1f261fe99/nav.js"></script><link rel="stylesheet" href="v-a1f261fe99/biblioteca.css"><script src="v-a1f261fe99/aparencia.js"></script></head>
+<body class="bib">
+<header class="cab"><a class="marca" href="/printos-cinema/" aria-label="PrintOS Cinema, ir para Filmar"><svg viewBox="-2 0 68 40" aria-hidden="true"><polygon points="17,2 53,2 60.1,12.67 9.9,12.67" fill="#3FB8A8"/><polygon points="2.56,14.67 55.44,14.67 55.44,25.33 2.56,25.33" fill="#C47F3A"/><polygon points="9.9,27.33 60.1,27.33 53,38 17,38" fill="#94592A"/></svg><b>PrintOS</b><i>Cinema</i></a><div id="nav"></div></header>
+<main id="bib">
+  <div class="topo">
+    <h1 class="so-leitor">Biblioteca</h1>
+    <div class="abas" role="tablist" aria-label="Biblioteca">
+      <button role="tab" id="abaFilmes" aria-controls="vFilmes" aria-selected="true">Vídeos <small id="nFilmes"></small></button>
+      <button role="tab" id="abaFotos" aria-controls="vFotos" aria-selected="false" tabindex="-1">Fotos <small id="nFotos"></small></button>
+      <button role="tab" id="abaMontagens" aria-controls="vMontagens" aria-selected="false" tabindex="-1">Montagens <small id="nMontagens"></small></button>
+      <i class="risco" aria-hidden="true"></i>
+    </div>
+    <div class="ferramentas" id="ferramentas">
+      <label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" id="busca" placeholder="Buscar pelo nome" aria-label="Buscar pelo nome" autocomplete="off" spellcheck="false"></label>
+      <div class="filtro so-filmes" id="filtro" role="group" aria-label="Mostrar"><i class="pino" aria-hidden="true"></i>
+        <button data-f="todos" aria-pressed="true">Todos</button><button data-f="favoritos" aria-pressed="false">Favoritos</button><button data-f="gravando" aria-pressed="false">Em andamento</button></div>
+      <label class="ordem so-filmes"><span class="so-leitor">Ordenar por</span><select id="ordem"><option value="novos">Mais recentes</option><option value="antigos">Mais antigos</option><option value="nome">Nome, A a Z</option><option value="longos">Mais longos</option></select></label>
+      <button class="texto so-filmes" id="selecionar" aria-pressed="false">Selecionar</button>
+    </div>
+  </div>
+  <p id="aviso" role="alert"></p>
+  <section id="vFilmes" role="tabpanel" aria-labelledby="abaFilmes">
+    <div id="ativos" aria-label="Em andamento"></div>
+    <div id="parede" class="parede"></div>
+    <div id="vazio" class="vazio" hidden></div>
+    <section id="falhas" class="falhas" hidden><h2>Com erro</h2><ul id="listaFalhas"></ul></section>
+  </section>
+  <section id="vFotos" role="tabpanel" aria-labelledby="abaFotos" hidden>
+    <div id="galeria" class="galeria"></div>
+    <div id="vazioP" class="vazio" hidden></div>
+    <section id="falhasP" class="falhas" hidden><h2>Com erro</h2><ul id="listaFalhasP"></ul></section>
+  </section>
+  <section id="vMontagens" role="tabpanel" aria-labelledby="abaMontagens" hidden>
+    <ul id="bancada" class="bancada"></ul>
+    <div id="vazioM" class="vazio" hidden></div>
+  </section>
+</main>
+<div class="barra" id="barra" role="region" aria-label="Itens selecionados" inert><b id="bN" role="status"></b><button class="hex" id="bBaixar">Baixar</button><button class="texto" id="bApagar">Apagar</button><button class="texto" id="bSair">Cancelar</button></div>
+<div id="recados" aria-live="polite"></div>
+<dialog id="sessao" aria-labelledby="sNome">
+  <div class="treva" id="treva"></div><canvas class="brilho" id="brilho" width="9" height="16" aria-hidden="true"></canvas>
+  <div class="sala">
+    <div class="projecao">
+      <div class="tela" id="tela"><img id="sCapa" alt=""><canvas id="sFoto" aria-hidden="true"></canvas><video id="sVideo" playsinline preload="auto"></video></div>
+      <div class="controles entra">
+        <button class="ico" id="sPlay" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p-toca" d="M7 4.5v15l12.5-7.5z"/><path class="p-pausa" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+        <div class="linha-tempo" id="lt"><div class="cenas" id="sCenas"></div><i class="agulha" id="agulha" aria-hidden="true"></i><input type="range" id="sPos" min="0" max="11" step="0.05" value="0" aria-label="Posição no vídeo"></div>
+        <span class="tempo" id="sTempo"></span>
+        <div class="vol"><button class="ico" id="sSom" aria-label="Tirar o som"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cheio" d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z"/><path class="p-som" d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600"/><path class="p-mudo" d="m15.500 9.500 5 5m0-5-5 5"/></svg></button><input type="range" id="sVol" min="0" max="1" step="0.01" value="0.3" aria-label="Volume"></div>
+      </div>
+    </div>
+    <div class="ficha">
+      <div class="ficha-topo entra"><button class="ico" id="sAntes" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><button class="ico" id="sDepois" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 7 7-7 7"/></svg></button><button class="ico" id="sFav" aria-pressed="false" aria-label="Favorito"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fita" d="M6.500 3.500h11v17L12 16l-5.500 4.500z"/></svg></button><button class="ico" id="sFechar" aria-label="Voltar para a parede"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="entra nomear"><h2 id="sNome"></h2><form id="fNome" hidden><input id="iNome" maxlength="60" aria-label="Novo nome" autocomplete="off"><button class="texto">Salvar</button></form></div>
+      <p class="entra meta" id="sMeta"></p>
+      <div class="entra acoes"><a class="hex" id="sBaixar" download>Baixar vídeo</a><button class="texto" id="sRenomear">Renomear</button><a class="texto" id="sRefazer">Editar vídeo</a><button class="texto ruim" id="sApagar">Apagar</button></div>
+      <div class="entra legenda"><label for="sLegenda">Legenda para o Reels</label><textarea id="sLegenda" rows="5" spellcheck="true"></textarea><div class="acoes"><button class="hex pat" id="sCopiar"><span>Copiar legenda</span></button><button class="texto" id="sOriginal" hidden>Desfazer edição</button></div></div>
+      <p id="sAviso" role="status"></p>
+    </div>
+  </div>
+</dialog>
+<dialog id="ampliada" aria-labelledby="pNome">
+  <div class="treva" id="pTreva"></div>
+  <div class="mesa-luz" id="pMesa"><div class="copia" id="pTela"><img id="pImg" alt=""></div></div>
+  <div class="p-barra entra"><div class="p-nome"><h2 id="pNome"></h2><p class="meta" id="pMeta"></p></div>
+    <div class="acoes"><button class="ico" id="pAntes" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button class="ico" id="pDepois" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button><button class="texto" id="pPerto" aria-pressed="false">Ver de perto</button><button class="texto ruim" id="pApagar">Apagar</button><a class="hex" id="pBaixar" download>Baixar foto</a></div></div>
+  <button class="ico p-fecha" id="pFechar" aria-label="Voltar para as fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</dialog>
+<script type="module" src="v-a1f261fe99/biblioteca.js"></script>
+</body></html>

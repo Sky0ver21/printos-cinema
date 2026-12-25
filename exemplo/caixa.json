@@ -1,0 +1,3 @@
+{"nome":"Caixa com tampa","frase":"Encaixou, fechou","preco":"R$ 25","contato":"@sualoja","cor":"#C47F3A","cor2":"#3FB8A8","cor3":"#EFE7DC","tema":"noite","arranjo":"montagem","frente_graus":0,"imas":[],"conexoes":[],"pecas":[
+{"stl":"caixa.stl","matriz":[1,0,0,-36,0,1,0,0,0,0,1,0,0,0,0,1],"cor":"#EFE7DC","nome":"Caixa"},
+{"stl":"tampa.stl","matriz":[1,0,0,36,0,1,0,0,0,0,1,0,0,0,0,1],"cor":"#FF6A1A","nome":"Tampa"}]}
